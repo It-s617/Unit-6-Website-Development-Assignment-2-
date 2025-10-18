@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head> <!-- this is the opening of the head tag which contains meta data and styles information -->
+         <title>Home</title> <!-- this is the opening tag of the HTML tag which contains the HTML code -->
+         <link rel="icon" type="image/x-icon" href="C:\Users\User\Downloads\UN6 AS2\Code Versions\Hot bean web\assets\HBW Logo 3.png"> <!-- this code is responsible for the icon that will appear in the tab also known as a favicon --> 
+         <!-- this is the style tag which contains the CSS code for formatting and styling the page -->
+         <style> 
+
+             form {color: #ff8800; font-family:courier; position:absolute; top:50%; left:50%; transform: translate(-50%, -50%); }
+
+         </style>
+
+    </head> <!-- this is the closing tag of the head tag which contains meta data and styles information -->
+    
+    <body> <!-- this is the opening tag of the body tag which contains most of the content of the page enclosed in the sub tags -->
+        
+        <form id="contact" > <!-- this is the opening tag of the form tag which contains the formatting and content of the section containing the form-->  
+
+        <label for="fName">First name:</label> <!-- this is the opening tag of the label tag which gives a heading for the input filed-->  
+        <br> <!-- this tag forces a break in the formatting -->
+        <input type="text" id="fName" name="fName" style="width:700px;height:20px;"> <!-- this code is responsible for the input field tied to the table -->  
+        <br> <!-- this tag forces a break in the formatting -->
+
+        <label for="lName">Last name:</label> <!-- this is the opening tag of the label tag which gives a heading for the input filed-->  
+        <br> <!-- this tag forces a break in the formatting -->
+        <input type="text" id="lName" name="lName" style="width:700px;height:20px;"> <!-- this code is responsible for the input field tied to the table -->  
+        <br> <!-- this tag forces a break in the formatting -->
+
+        <label for="pNumber">Phone Number:</label> <!-- this is the opening tag of the label tag which gives a heading for the input filed-->  
+        <br> <!-- this tag forces a break in the formatting -->
+        <input type="text" id="pNumber" name="pNumber" style="width:700px;height:20px;"> <!-- this code is responsible for the input field tied to the table -->  
+        <br> <!-- this tag forces a break in the formatting -->
+
+        <label for="eMail">e-Mail Address:</label> <!-- this is the opening tag of the label tag which gives a heading for the input filed-->  
+        <br> <!-- this tag forces a break in the formatting -->
+        <input type="text" id="eMail" name="eMail" style="width:700px;height:20px;"> <!-- this code is responsible for the input field tied to the table -->  
+        <br> <!-- this tag forces a break in the formatting -->
+
+        <label for="help">How can we help you:</label> <!-- this is the opening tag of the label tag which gives a heading for the input filed-->  
+        <br> <!-- this tag forces a break in the formatting -->
+        <input type="text" id="help" name="help" style="width:700px;height:100px;"><!-- this code is responsible for the input field tied to the table -->
+        <br><br> <!-- this tag forces a break in the formatting --> 
+
+        <input type="submit" value="Submit" > <!-- this code is responsible for the input field tied to the table -->  
+
+        <input type="reset" value="Reset"> <!--this code is responsible for the input field tied to the table -->  
+        
+       </form> <!-- this is the closing tag of the form tag which contains the formatting and content of the section containing the form -->  
+
+       <script> // this is the opening tag of the script tag which contains the JavaScript code      
+        function handleSubmit(event) {
+        // this code defines the function handleSubmit 
+            event.preventDefault(); 
+            // this code prevent default data 
+
+            const formData = new FormData(event.target);
+            const fName = formData.get('fName');
+            const lName = formData.get('lName');            
+            const eMail = formData.get('eMail');
+            const phone = formData.get('pNumber');
+            const help = formData.get('help');
+            // creates a variety of contents from the form inputs 
+
+            localStorage.setItem('fName', fName);
+            localStorage.setItem('lName', lName);
+            localStorage.setItem('eMail', eMail);   
+            localStorage.setItem('pNumber', phone);
+            localStorage.setItem('help', help);
+            // this code sets the values to the local storge  
+
+
+            alert('Form submitted.');
+            // displays a message that says form submitted 
+            saveData()
+            // this calls the saved data fuction 
+        }
+
+
+        document.getElementById('contact').addEventListener('submit', handleSubmit);
+        // this is responsible for the code knowing when the code should be activated 
+
+        function saveData() {
+        // this is the function that saves the form data 
+
+            const k0 = localStorage.getItem('fName');
+            const k1 = localStorage.getItem('lName');
+            const k2 = localStorage.getItem('eMail');
+            const k3 = localStorage.getItem('pNumber');
+            const k4 = localStorage.getItem('help');
+            // creates a sires of constants with the data from local storage  
+
+            const serializedData = JSON.stringify(k0) + '\n' + JSON.stringify(k1) + '\n' + JSON.stringify(k2) + '\n' + JSON.stringify(k3) + '\n' + JSON.stringify(k4);
+            // creates the serialised data constant from the combined laves of the constants k0-k4 
+
+            const blob = new Blob([serializedData], { type: 'text/plain' })
+            // create a constant called blob from the serialized data constant 
+
+            const a = document.createElement('a');
+            // creates an constant called “a” and sets it to the value created element “a” 
+            a.href = URL.createObjectURL(blob);
+            // creates a object from the “blob”  
+            a.download = 'form.txt';
+            // downloads a as a txt document 
+
+            document.body.appendChild(a);
+            // appends a new child “a” to the documents  
+            a.click();
+            //activates “a” 
+            
+            document.body.removeChild(a);
+            // removes the child in this case the link “a” 
+            URL.revokeObjectURL(a.href);
+            // revoke the object in this case the link “a”   
+        }
+
+    </script> <!-- this is the closing tag of the index tag which contains the JavaScript code -->
+
+    </body> <!-- this is the closing tag of the body tag which contains most of the content of the page enclosed in the sub tags -->
+</html> <!-- this is the closing tag of the HTML tag which contains the HTML code -->
+

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+         <title>Home</title>
+         <link rel="icon" type="image/x-icon" href="..\Hot bean web\assets\HBW Logo 3.png">
+         <style>
+        
+             header {color: #ff8800;padding: 0px 0px}
+             nav {color: #ff8800; font-family:courier; text-align:right;}
+
+             a:link {color: #ff8800; background-color: transparent; text-decoration: none;}
+             a:visited {color: #ff8800; background-color: transparent; text-decoration: none;}
+             
+             body {background-color: rgb(0, 0, 0);}
+             h1 {color: #ff8800; font-family:courier;}
+             p {color: #ff8800; font-family:courier;}
+
+             .CentImg {display:block; margin-left:auto; margin-right:auto; }
+
+             table, th, td {border:1px solid #ff8800; border-collapse:collapse; margin-left:auto; margin-right:auto; }
+
+             form {color: #ff8800; font-family:courier; position:absolute; top:50%; left:50%; transform: translate(-50%, -50%); }
+             iframe {display:block; margin-left:auto; margin-right:auto;  }
+
+            
+
+         </style>
+
+    </head>
+    
+    <body>
+        
+        <form id="contact" action="C:\Users\User\Downloads\UN6 AS2\Code Versions\Hot bean web\Website\Code Modules\test.txt" target="_blank">
+
+        <label for="fName">First name:</label><br>
+        <input type="text" id="fName" name="fName" style="width:700px;height:20px;"><br>
+
+        <label for="lName">Last name:</label><br>
+        <input type="text" id="lName" name="lName" style="width:700px;height:20px;"><br>
+
+        <label for="pNumber">Phone Number:</label><br>
+        <input type="text" id="pNumber" name="pNumber" style="width:700px;height:20px;"><br>
+
+        <label for="eMail">e-Mail Address:</label><br>
+        <input type="text" id="eMail" name="eMail" style="width:700px;height:20px;"><br>
+
+        <label for="experience">What Experience Do You Have In Web Development:</label><br>
+        <input type="text" id="experience" name="experience" style="width:700px;height:100px;"><br>
+
+        <label for="cv">CV File:</label><br>
+        <input type="file" id="cv" name="cv" style="width:700px;height:100px;"><br><br>
+
+        <input type="submit" value="Submit" >
+
+        <input type="reset" value="Reset">
+        
+       </form>
+
+       <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const fName = formData.get('fName');
+            const lName = formData.get('lName');            
+            const eMail = formData.get('eMail');
+            const phone = formData.get('pNumber');
+            const help = formData.get('experience');
+
+            localStorage.setItem('fName', fName);
+            localStorage.setItem('lName', lName);
+            localStorage.setItem('eMail', eMail);    
+            localStorage.setItem('pNumber', phone);
+            localStorage.setItem('experience', help);
+
+            alert('Form submitted');
+            saveData()
+        }
+
+        document.getElementById('contact').addEventListener('submit', handleSubmit);
+
+        function saveData() {
+
+            const k0 = localStorage.getItem('fName');
+            const k1 = localStorage.getItem('lName');
+            const k2 = localStorage.getItem('eMail');
+            const k3 = localStorage.getItem('pNumber');
+            const k4 = localStorage.getItem('experience');
+            
+            const serializedData = JSON.stringify(k0) + '\n' + JSON.stringify(k1) + '\n' + JSON.stringify(k2) + '\n' + JSON.stringify(k3) + '\n' + JSON.stringify(k4);
+
+            const blob = new Blob([serializedData], { type: 'text/plain' })
+
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'form.txt';
+
+            document.body.appendChild(a);
+            a.click();
+            
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        }
+
+    </script>
+
+    </body>
+</html>
+
